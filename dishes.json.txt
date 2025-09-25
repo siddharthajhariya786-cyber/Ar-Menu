@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Paneer Butter Masala",
+    "price": "₹250",
+    "model": "https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+  },
+  {
+    "name": "Veg Pulao",
+    "price": "₹180",
+    "model": "https://modelviewer.dev/shared-assets/models/RobotExpressive.glb"
+  },
+  {
+    "name": "Plain Rice",
+    "price": "₹100",
+    "model": "https://modelviewer.dev/shared-assets/models/NeilArmstrong.glb"
+  }
+]

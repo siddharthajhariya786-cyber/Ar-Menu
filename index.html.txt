@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant AR Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #fafafa;
+    }
+    h1 {
+      text-align: center;
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .dish {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    button {
+      background: #ff5722;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #e64a19;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍽️ Our AR Menu</h1>
+  <div class="menu" id="menu"></div>
+
+  <script>
+    fetch("dishes.json")
+      .then(res => res.json())
+      .then(data => {
+        const menuDiv = document.getElementById("menu");
+        data.forEach(dish => {
+          const dishDiv = document.createElement("div");
+          dishDiv.classList.add("dish");
+          dishDiv.innerHTML = `
+            <h2>${dish.name}</h2>
+            <p>${dish.price}</p>
+            <button onclick="openAR('${dish.model}')">View in AR</button>
+          `;
+          menuDiv.appendChild(dishDiv);
+        });
+      });
+
+    function openAR(modelUrl) {
+      window.location.href = `ar-view.html?model=${encodeURIComponent(modelUrl)}`;
+    }
+  </script>
+</body>
+</html>
